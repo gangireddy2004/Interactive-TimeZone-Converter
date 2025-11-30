@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Time Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Global Time Assistant</h1>
+            <p>AI-Enabled Time Zone Converter</p>
+        </header>
+
+        <main>
+            <section class="converter-section">
+                <h2>Time Converter</h2>
+                <div class="converter-card">
+                    <div class="input-group">
+                        <label for="source-time">Time</label>
+                        <input type="datetime-local" id="source-time">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="source-zone">From</label>
+                        <select id="source-zone">
+                            {% for tz in timezones %}
+                            <option value="{{ tz }}" {% if tz == 'UTC' %}selected{% endif %}>{{ tz }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="exchange-icon">⇄</div>
+
+                    <div class="input-group">
+                        <label for="target-zone">To</label>
+                        <select id="target-zone">
+                            {% for tz in timezones %}
+                            <option value="{{ tz }}" {% if tz == 'US/Eastern' %}selected{% endif %}>{{ tz }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <button id="convert-btn">Convert</button>
+
+                    <div class="result-display" id="conversion-result">
+                        <!-- Result will appear here -->
+                    </div>
+                </div>
+            </section>
+
+            <section class="chat-section">
+                <h2>AI Assistant</h2>
+                <div class="chat-container">
+                    <div class="chat-history" id="chat-history">
+                        <div class="message bot-message">
+                            Hello! I can help you find the time in any city or convert time zones. Just ask!
+                        </div>
+                    </div>
+                    <div class="chat-input-area">
+                        <input type="text" id="user-input" placeholder="Ask about time in Tokyo...">
+                        <button id="send-btn">Send</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
